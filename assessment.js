@@ -14,14 +14,23 @@ assessmentButton.addEventListener(
     }
     //診断結果表示エリアの作成
     resultDivision.innerText = '' //divタグを空文字で上書きして、初期化する
-    const header = document.createElement('h3') //h3タグの作成
-    header.innerText = '診断結果' // タグの内側のテキスト
-    resultDivision.appendChild(header) //divタグの子要素として追加する
+    const headerDivision = document.createElement('div') //divタグの作成
+    headerDivision.setAttribute('class', 'card-header text-bg-primary')
+    headerDivision.innerText = '診断結果' // タグの内側のテキスト
+    resultDivision.appendChild(headerDivision) //divタグの子要素として追加する
+
+    //bodyDivitionの作成
+    const bodyDivision = document.createElement('div')
+    bodyDivision.setAttribute('class', 'card-body')//bootstrapのクラスを設定
 
     const paragraph = document.createElement('p')
+    paragraph.setAttribute('class', 'card-text')//class設定
     const result = assessment(userName) //診断結果の取得
     paragraph.innerText = result //診断結果をpタグのテキストにする
-    resultDivision.appendChild(paragraph) //divタグの子要素として追加する
+    bodyDivision.appendChild(paragraph)
+    resultDivision.appendChild(bodyDivision) //divタグの子要素として追加する
+    //resultDivisionにも、Bootstrapのスタイルを適用する
+    resultDivision.setAttribute('class', 'card')
 
     // X投稿ボタンの作成
     tweetDivision.innerText = '' //ツイートエリアの初期化
@@ -80,6 +89,8 @@ function assessment(userName) {
   result = result.replaceAll('###userName###', userName)
   return result // 診断結果を返す
 }
+
+
 // テストコード
 function test() {
   console.log('診断結果の文章テスト')
